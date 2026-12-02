@@ -7,6 +7,7 @@ import AnswerScreen  from './components/AnswerScreen'
 import NameScreen from './components/NameScreen'
 import Result from './pages/Result'
 import Ranking from './pages/Ranking'
+import AdminExport from './pages/AdminExport'
 import resultBackground from './assets/result-background-new.png.png'
 import resultCatBody from './assets/cat-body.png.png'
 import resultCatTail from './assets/cat-siri.png'
@@ -184,6 +185,10 @@ export default function App() {
       sensorLock.current = false
       setSensorBusy(false)
     }
+  }
+
+  if (new URLSearchParams(window.location.search).get('admin') === '1') {
+    return <AdminExport />
   }
 
   if (screen === 'result' && answer !== null) {
