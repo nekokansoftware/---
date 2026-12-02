@@ -89,3 +89,37 @@ export function getSortedRanking(): RankingEntry[] {
 export function clearRanking(): void {
   localStorage.removeItem(STORAGE_KEY);
 }
+
+
+// Excelで数式として実行されないように文字列を保護する。
+function csvCell(value: string | number | undefined): string {
+  if (value === undefined) return "";
+  let text = String(value);
+  if (typeof value === "string" && (/^[\s\u0000-\u001f]*[=+@-]/.test(text) || /^[\t\r\n]/.test(text))) {
+    text = "'" + text;
+  }
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+export function downloadRankingCsv(): void {
+  const header = ["ID", "ニックネーム", "体験日時", "スコア", "回答回数", "実測回数", "誤差"];
+  const rows = loadRanking().map(entry => [
+    entry.id,
+    entry.name,
+    Number.isFinite(entry.createdAt) && !Number.isNaN(new Date(entry.createdAt).getTime())
+      ? new Date(entry.createdAt).toISOString() : undefined,
+    entry.score,
+    entry.answer,
+    entry.actual,
+    entry.difference,
+  ]);
+  const csv = [header, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "nekokan_results_" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
