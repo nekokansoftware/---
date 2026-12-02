@@ -40,8 +40,8 @@ export default function ResultScreen({
   const handleRankingClick = () => {
     if (curtainClosing) return;
 
-    // 名前と一致率を保存
-    const newEntry = saveRanking(nickname, matchRate);
+    // 名前・一致率・回答値・実測値を保存
+    const newEntry = saveRanking(nickname, matchRate, answer, actual);
 
     setCurtainClosing(true);
 
