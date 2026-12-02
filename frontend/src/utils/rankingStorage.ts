@@ -4,6 +4,9 @@ export type RankingEntry = {
   name: string;
   score: number;
   createdAt: number;
+  answer?: number;
+  actual?: number;
+  difference?: number;
 };
 
 const STORAGE_KEY = "nekokan-ranking";
@@ -41,7 +44,9 @@ export function loadRanking(): RankingEntry[] {
 // 新しい体験結果を保存する
 export function saveRanking(
   name: string,
-  score: number
+  score: number,
+  answer: number,
+  actual: number
 ): RankingEntry {
   const newEntry: RankingEntry = {
     id: typeof crypto.randomUUID === "function"
@@ -52,6 +57,9 @@ export function saveRanking(
     name: name.trim(),
     score: score,
     createdAt: Date.now(),
+    answer,
+    actual,
+    difference: Math.abs(answer - actual),
   };
 
   const ranking = loadRanking();
