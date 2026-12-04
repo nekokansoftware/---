@@ -1,33 +1,8 @@
 /* 16:9の背景と独立したネコカン君を重ねるスタート画面 */
-.nekohan:has(.start-artwork) {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  background: #b9dcb0;
-}
 
-.nekohan .page:has(.start-artwork) {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  display: block;
-}
 
 .start-artwork {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  /* 16:9の操作領域全体を収め、画面比率が違ってもボタンを切らない */
-  width: min(100vw, 177.7778dvh);
-  aspect-ratio: 16 / 9;
-  transform: translate(-50%, -50%);
   background: #b9dcb0 url('/safari-background.png') center / 100% 100% no-repeat;
-  overflow: hidden;
 }
 
 .start-cat {
