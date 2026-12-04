@@ -477,13 +477,12 @@ body .result-page .cat {
 }
 
 /* タブレット・小さい画面では縦方向の収まりを優先する */
-@media (max-width: 1100px), (max-height: 740px) {
-  body .result-page { justify-content: flex-start; gap: 7px; overflow-y: auto; }
-  body .result-page .result-heading { font-size: clamp(30px, 4vw, 48px); }
-  body .result-page .match-rate { font-size: clamp(90px, 10vw, 125px); }
-  body .result-page .cat { width: clamp(170px, 22vw, 310px); }
-  body .result-page .result-buttons button { min-height: 60px; }
-}
+/* 同じタブレット向けの配置を使用し、短い画面でも内容を確認可能にする。 */
+body .result-page { gap: 7px; overflow-y: auto; }
+body .result-page .result-heading { font-size: clamp(30px, 4vw, 48px); }
+body .result-page .match-rate { font-size: clamp(90px, 10vw, 125px); }
+body .result-page .cat { width: clamp(170px, 22vw, 310px); }
+body .result-page .result-buttons button { min-height: 60px; }
 @media (max-width: 680px) {
   body .result-page { padding: 16px 8px 28px; overflow-y: auto; }
   body .result-page .result-heading { font-size: clamp(25px, 6vw, 37px); gap: 4px; }
