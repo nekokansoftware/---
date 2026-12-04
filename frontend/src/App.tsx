@@ -139,7 +139,17 @@ export default function App() {
     }, 2800))
   }
 
+  function cancelTransitions() {
+    windTimers.current.forEach(clearTimeout)
+    pageTurnTimers.current.forEach(clearTimeout)
+    windTimers.current = []
+    pageTurnTimers.current = []
+    setIsWindPlaying(false)
+    setIsPageTurning(false)
+  }
+
   function returnToStart() {
+    cancelTransitions()
     setSensorError('')
     setAnswer(null)
     setPlayerName('')
@@ -224,7 +234,7 @@ export default function App() {
             answer={answer}
             onChange={(value) => { if (!sensorLock.current) setAnswer(value) }}
             onConfirm={() => { void confirmAnswer() }}
-            onBack={() => { if (!sensorLock.current) { setSensorError(''); setScreen('name') } }}
+            onBack={() => { if (!sensorLock.current) { cancelTransitions(); setSensorError(''); setScreen('name') } }}
             busy={sensorBusy}
             error={sensorError}
             showCat={!isPageTurning}
