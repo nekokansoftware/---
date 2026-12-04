@@ -7,6 +7,7 @@ import AnswerScreen  from './components/AnswerScreen'
 import NameScreen from './components/NameScreen'
 import Result from './pages/Result'
 import Ranking from './pages/Ranking'
+import AdminExport from './pages/AdminExport'
 import resultBackground from './assets/result-background-new.png.png'
 import resultCatBody from './assets/cat-body.png.png'
 import resultCatTail from './assets/cat-siri.png'
@@ -139,7 +140,17 @@ export default function App() {
     }, 2800))
   }
 
+  function cancelTransitions() {
+    windTimers.current.forEach(clearTimeout)
+    pageTurnTimers.current.forEach(clearTimeout)
+    windTimers.current = []
+    pageTurnTimers.current = []
+    setIsWindPlaying(false)
+    setIsPageTurning(false)
+  }
+
   function returnToStart() {
+    cancelTransitions()
     setSensorError('')
     setAnswer(null)
     setPlayerName('')
@@ -186,6 +197,10 @@ export default function App() {
     }
   }
 
+  if (new URLSearchParams(window.location.search).get('admin') === '1') {
+    return <AdminExport />
+  }
+
   if (screen === 'result' && answer !== null) {
     return (
       
@@ -224,7 +239,7 @@ export default function App() {
             answer={answer}
             onChange={(value) => { if (!sensorLock.current) setAnswer(value) }}
             onConfirm={() => { void confirmAnswer() }}
-            onBack={() => { if (!sensorLock.current) { setSensorError(''); setScreen('name') } }}
+            onBack={() => { if (!sensorLock.current) { cancelTransitions(); setSensorError(''); setScreen('name') } }}
             busy={sensorBusy}
             error={sensorError}
             showCat={!isPageTurning}

@@ -1,23 +1,5 @@
 /* 背景画像とタッチ領域を同じ16:9の座標系で表示 */
-.nekohan .page:has(.name-artwork) {
-  position: relative;
-  width: 100vw;
-  height: 100dvh;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  display: block;
-}
-.name-artwork {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  /* 16:9の操作領域全体を収め、画面比率が違ってもボタンを切らない */
-  width: min(100vw, 177.7778dvh);
-  aspect-ratio: 16 / 9;
-  transform: translate(-50%, -50%);
-  overflow: hidden;
-}
+/* name-artwork のサイズと座標は Responsive.css に統一 */
 .name-background {
   position: absolute;
   inset: 0;
